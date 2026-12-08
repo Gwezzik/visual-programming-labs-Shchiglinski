@@ -1,0 +1,9 @@
+495ab61 docs(lab4): record local Git history evidence
+7a85b52 test(lab4): add static workflow and JavaScript validation
+0a37e22 docs(lab4): add defense guide and screenshot checklist
+4fe5fa1 docs(lab4): add report prompts architecture and workflow instructions
+4035ceb feat(lab4): implement Redis-backed notes REST API achievement
+19498cd feat(lab4): add Redis SET GET DELETE verification workflows
+17bb875 feat(lab4): add Set HTTP Request and Schedule workflows
+a08c4ee feat(lab4): add core Manual Trigger Code and IF workflows
+e56f80b feat(lab4): add n8n and Redis Docker Compose runtime

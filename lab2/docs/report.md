@@ -18,9 +18,9 @@
 - Node-RED version: **заполнить после запуска** (`docker exec -it node-red-lab2 node-red -v`).
 - Node.js version в контейнере: **заполнить после запуска** (`docker exec -it node-red-lab2 node -v`).
 
-## 3. Выполненные потоки
+## 3. Подготовленные потоки
 
-Подготовлены отдельные JSON-файлы: Inject → Debug; Function; Switch; Change / Set; Template / Mustache; HTTP Request; MQTT; три GET API endpoints; Dashboard Gauge + Chart; Telegram bot; File read/write; Flow context.
+Подготовлены к импорту отдельные JSON-файлы: Inject → Debug; Function; Switch; Change / Set; Template / Mustache; HTTP Request; MQTT; три GET API endpoints; Dashboard Gauge + Chart; Telegram bot; File read/write; Flow context.
 
 Описание каждого потока находится в `flow-catalog.md`.
 

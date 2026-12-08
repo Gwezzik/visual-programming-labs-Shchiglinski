@@ -1,0 +1,16 @@
+Git history for Lab 2
+=====================
+df35dae Add Lab 2 defense guide
+dfbeed1 Add API documentation report and flow validation
+d0912c8 Implement achievement 16 reusable file subflow
+0d5fda8 Add MQTT REST Dashboard Telegram files and context flows
+06b5c3a Add basic Node-RED flows 01 to 06
+34a75f3 Create Lab 2 Node-RED workspace and Docker setup
+4bfe2ec Add report and defense guide
+1906a78 Export Mermaid diagrams to PNG
+
+Commands to demonstrate the repository
+git log --oneline
+git status
+git show --stat HEAD
+git diff HEAD~1 HEAD

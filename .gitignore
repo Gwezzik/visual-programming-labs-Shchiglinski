@@ -5,3 +5,8 @@ Thumbs.db
 .vscode/
 __pycache__/
 *.pyc
+
+# n8n local runtime data
+lab4/.env
+lab4/n8n-data/
+lab4/redis-data/

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "485e00b6886344ae",
+    "type": "tab",
+    "label": "ЛР2.06 — HTTP Request",
+    "disabled": false,
+    "info": "GET-запрос к публичному API без регистрации.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "env": []
+  },
+  {
+    "id": "46fa5ddab2954835",
+    "type": "inject",
+    "z": "485e00b6886344ae",
+    "name": "Запросить случайный факт о кошках",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.5,
+    "topic": "lab2/shchiglinski/GROUP_CODE/http-request",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 150,
+    "wires": [
+      [
+        "fc6c7e570a264e12"
+      ]
+    ]
+  },
+  {
+    "id": "fc6c7e570a264e12",
+    "type": "http request",
+    "z": "485e00b6886344ae",
+    "name": "GET catfact.ninja/fact",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "https://catfact.ninja/fact",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "x": 410,
+    "y": 150,
+    "wires": [
+      [
+        "1101606e89f54219"
+      ]
+    ]
+  },
+  {
+    "id": "1101606e89f54219",
+    "type": "debug",
+    "z": "485e00b6886344ae",
+    "name": "JSON-ответ публичного API",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 710,
+    "y": 150,
+    "wires": []
+  }
+]

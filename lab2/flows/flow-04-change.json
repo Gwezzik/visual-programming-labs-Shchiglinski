@@ -1,0 +1,97 @@
+[
+  {
+    "id": "75d31d6132e043b2",
+    "type": "tab",
+    "label": "ЛР2.04 — Change / Set",
+    "disabled": false,
+    "info": "Изменение msg.topic, timestamp и payload.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "env": []
+  },
+  {
+    "id": "26c67a9f521b46b2",
+    "type": "inject",
+    "z": "75d31d6132e043b2",
+    "name": "Исходное сообщение",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.5,
+    "topic": "lab2/shchiglinski/GROUP_CODE/change/input",
+    "payload": "Исходное значение",
+    "payloadType": "str",
+    "x": 150,
+    "y": 150,
+    "wires": [
+      [
+        "54fcdabcee9b4ac1"
+      ]
+    ]
+  },
+  {
+    "id": "54fcdabcee9b4ac1",
+    "type": "change",
+    "z": "75d31d6132e043b2",
+    "name": "Set topic, timestamp, payload",
+    "rules": [
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "lab2/shchiglinski/GROUP_CODE/change",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "timestamp",
+        "pt": "msg",
+        "to": "$millis()",
+        "tot": "jsonata"
+      },
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "Сообщение сформировано Change node",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 400,
+    "y": 150,
+    "wires": [
+      [
+        "b1fd2866e54c4fbd"
+      ]
+    ]
+  },
+  {
+    "id": "b1fd2866e54c4fbd",
+    "type": "debug",
+    "z": "75d31d6132e043b2",
+    "name": "Полный изменённый msg",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 700,
+    "y": 150,
+    "wires": []
+  }
+]

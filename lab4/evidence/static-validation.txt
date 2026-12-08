@@ -1,0 +1,18 @@
+Static validation evidence — Lab4
+Student: Щиглинский Яков
+Group: УИР-241
+
+Workflow JSON validation:
+OK: 13 JSON workflow exports; node IDs and connection graphs are valid.
+Workflow files: 13
+Total nodes: 68
+Code nodes: 21
+JavaScript syntax validation with Node.js v22:
+OK — 21 Code node scripts passed node --check.
+Docker Compose YAML:
+OK — docker-compose.yml parsed successfully with PyYAML.
+
+Runtime status:
+Docker Engine is not installed in the preparation runtime.
+Containers were NOT started here.
+n8n import/execution, Redis connection, schedule publication, and live webhook HTTP tests remain to be performed on the student's computer.

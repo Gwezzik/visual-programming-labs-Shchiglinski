@@ -51,3 +51,7 @@ docker compose up -d
 Редактор: http://localhost:1880
 
 Импортируй файлы из `lab2/flows/` по одному через Menu → Import. Дополнительные пакеты описаны в `lab2/node-red-data/package.json`.
+
+## Лабораторная работа №3 — Bubble
+
+Папка `lab3/` содержит спецификацию приложения RecipeBook, AI-промпты, модель данных, CRUD workflows, API Connector CRUD на DummyJSON, отчёт и отдельную инструкцию по защите. Скриншоты добавляются после фактической работы в Bubble Editor и Preview.

@@ -7,6 +7,7 @@ sequenceDiagram
     participant Order as Сервис заказов
     participant Payment as Платёжный сервис
     participant Restaurant as Ресторан
+    participant Notify as Сервис уведомлений
 
     Customer->>App: Выбирает блюда и отправляет заказ
     App->>Order: Создать черновик заказа
@@ -18,6 +19,8 @@ sequenceDiagram
         Payment-->>Order: Подтверждение платежа
         Order->>Restaurant: Передать подтверждённый заказ
         Restaurant-->>Order: Подтвердить принятие заказа
+        Order->>Notify: Записать и отправить уведомление о принятии
+        Notify-->>App: Передать подтверждение отправки
         Order-->>App: Передать статус «Принят»
         App-->>Customer: Показать подтверждение
     else Оплата отклонена

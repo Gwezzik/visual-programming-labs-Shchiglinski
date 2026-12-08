@@ -5,8 +5,8 @@
 <mxCell id="enter" value="Ввести данные карты" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="180" y="245" width="160" height="80" as="geometry"/></mxCell>
 <mxCell id="validate" value="Проверить реквизиты" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="410" y="245" width="170" height="80" as="geometry"/></mxCell>
 <mxCell id="approved" value="Платёж одобрен?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="660" y="240" width="150" height="100" as="geometry"/></mxCell>
-
-<mxCell id="success" value="Завершение" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="960" y="125" width="60" height="60" as="geometry"/></mxCell>
+<mxCell id="audit" value="Сохранить результат авторизации" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1"><mxGeometry x="900" y="110" width="190" height="80" as="geometry"/></mxCell>
+<mxCell id="success" value="Завершение" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="1190" y="125" width="60" height="60" as="geometry"/></mxCell>
 <mxCell id="retry" value="Повторить попытку?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="900" y="410" width="150" height="100" as="geometry"/></mxCell>
 <mxCell id="correct" value="Исправить данные" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="650" y="590" width="170" height="80" as="geometry"/></mxCell>
 <mxCell id="declined" value="Сообщить об отказе" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1"><mxGeometry x="1190" y="420" width="180" height="80" as="geometry"/></mxCell>
@@ -14,8 +14,8 @@
 <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="start" target="enter"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="enter" target="validate"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="validate" target="approved"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e4" value="Да" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="approved" target="success"><mxGeometry relative="1" as="geometry"/></mxCell>
-
+<mxCell id="e4" value="Да" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="approved" target="audit"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="eAudit" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="audit" target="success"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="e6" value="Нет" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="approved" target="retry"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="e7" value="Нет" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="retry" target="declined"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;html=1;" edge="1" parent="1" source="declined" target="failEnd"><mxGeometry relative="1" as="geometry"/></mxCell>

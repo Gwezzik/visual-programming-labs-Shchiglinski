@@ -1,0 +1,139 @@
+{
+  "name": "Lab4 03 — IF branching — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b231415d-70fa-46db-9ff7-2eb059a5cc78",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const surname = 'Shchiglinski';\nconst group = 'УИР-241';\nconst payload = `Student: ${surname}; group: ${group}; task: IF branch`;\nreturn [{ json: { payload } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "3b1cd609-c84f-4059-a85f-53a11ba7aac2",
+      "name": "Prepare Payload"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "051f37fb-78e0-475e-aeee-7f12bf0b2752",
+              "leftValue": "={{ $json.payload }}",
+              "rightValue": "Shchiglinski",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        500,
+        0
+      ],
+      "id": "5e1e113d-4063-4397-9eae-7f64668bbc37",
+      "name": "IF — surname contains Shchiglinski"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        780,
+        -120
+      ],
+      "id": "8b6bb057-914e-4d39-9422-5e3ec85d0ba6",
+      "name": "TRUE — surname found"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        780,
+        120
+      ],
+      "id": "1dfca59f-eec8-4a18-9278-ed98e077eb78",
+      "name": "FALSE — surname not found"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Prepare Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Payload": {
+      "main": [
+        [
+          {
+            "node": "IF — surname contains Shchiglinski",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — surname contains Shchiglinski": {
+      "main": [
+        [
+          {
+            "node": "TRUE — surname found",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FALSE — surname not found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3956a0b5-ef65-4e21-9da0-02b2884b1900",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "26d98f56-0a23-4738-b8e7-4e8dcbeb2d70",
+  "tags": [],
+  "description": "Проверяет payload и направляет item по TRUE/FALSE веткам."
+}

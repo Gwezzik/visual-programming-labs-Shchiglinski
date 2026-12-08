@@ -1,0 +1,77 @@
+{
+  "name": "Lab4 02 — Code node JavaScript basics — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f8ff7e69-2077-4ea8-b4bc-aabeffa72a88",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const surname = 'Shchiglinski';\nconst group = 'УИР-241';\nconst values = [1, 2, 3, 4];\n\nlet total = 0;\nfor (const value of values) {\n  if (value % 2 === 0) {\n    total += value;\n  } else {\n    total += value * 2;\n  }\n}\n\nconst student = {\n  surname,\n  group,\n  lab: 'n8n',\n  section: 'Code node',\n};\n\nconst passed = total === 14;\nlet status;\nif (passed) {\n  status = 'OK';\n} else {\n  status = 'CHECK';\n}\n\nreturn [{\n  json: {\n    payload: {\n      student,\n      values,\n      total,\n      passed,\n      status,\n    },\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "6f2c624b-d46d-49ab-8b2b-187c50c3cd4a",
+      "name": "Code JavaScript Basics"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "f7c1df71-ec87-4bec-8609-79f509905934",
+      "name": "No Operation — Code output"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code JavaScript Basics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code JavaScript Basics": {
+      "main": [
+        [
+          {
+            "node": "No Operation — Code output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "01d16c4c-c76d-4d2c-b910-caf34e5cec72",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "8eeed9a9-24d9-4e97-a101-3021bb128ef7",
+  "tags": [],
+  "description": "Демонстрация let/const, if/else, цикла for, массива, объекта и поля payload."
+}

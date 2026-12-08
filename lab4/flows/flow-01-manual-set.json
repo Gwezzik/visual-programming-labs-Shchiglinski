@@ -1,0 +1,97 @@
+{
+  "name": "Lab4 01 — Manual Trigger → Set → Code — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9dc41475-18e5-45a7-88e2-4c8de4686104",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a7b1307a-7a66-45cb-907e-385059c41a9e",
+              "name": "payload",
+              "value": "Щиглинский Яков",
+              "type": "string"
+            },
+            {
+              "id": "413eb6ed-5e55-4716-a1b2-eac4d63c26e1",
+              "name": "topic",
+              "value": "lab4/Shchiglinski/basic",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "id": "109546f8-28f5-4871-a128-67fec75bf45c",
+      "name": "Set Payload"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\n\nfor (const item of items) {\n  console.log('Получен объект:', JSON.stringify(item.json, null, 2));\n}\n\nreturn items.map((item) => ({\n  json: {\n    ...item.json,\n    debug: JSON.stringify(item.json),\n    processedAt: new Date().toISOString(),\n  },\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ],
+      "id": "44dc54e4-9165-40a4-b925-135a8d53a652",
+      "name": "Code Debug"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Payload": {
+      "main": [
+        [
+          {
+            "node": "Code Debug",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3323ecbd-d966-41e0-bdcd-7fc38919aabf",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "b1569928-7ec9-4b0e-b923-3603656dbb47",
+  "tags": [],
+  "description": "Базовый workflow: создаёт payload и topic, выводит объект для отладки."
+}

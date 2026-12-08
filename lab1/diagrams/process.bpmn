@@ -1,2 +1,244 @@
 <?xml version='1.0' encoding='utf-8'?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_FoodDelivery" targetNamespace="https://example.org/food-delivery"><bpmn:process id="Process_FoodDelivery" name="Заказ еды с доставкой" isExecutable="false"><bpmn:startEvent id="N_start" name="Начало" /><bpmn:task id="N_select" name="Выбрать блюда и оформить корзину" /><bpmn:task id="N_check" name="Проверить наличие блюд и адрес" /><bpmn:exclusiveGateway id="N_avail" name="Все позиции доступны?" /><bpmn:task id="N_replace" name="Предложить замену или удаление позиции" /><bpmn:exclusiveGateway id="N_accept" name="Клиент согласен?" /><bpmn:endEvent id="N_cancel1" name="Заказ отменён" /><bpmn:task id="N_calc" name="Рассчитать стоимость и создать заказ" /><bpmn:task id="N_pay" name="Запросить и обработать оплату" /><bpmn:exclusiveGateway id="N_payok" name="Оплата успешна?" /><bpmn:task id="N_retry" name="Предложить повторить оплату" /><bpmn:exclusiveGateway id="N_retryok" name="Повторить попытку?" /><bpmn:endEvent id="N_cancel2" name="Оплата не выполнена" /><bpmn:task id="N_restaurant" name="Передать заказ ресторану" /><bpmn:exclusiveGateway id="N_restok" name="Ресторан принял заказ?" /><bpmn:task id="N_refund" name="Отменить заказ и вернуть оплату" /><bpmn:endEvent id="N_reject" name="Заказ отклонён" /><bpmn:parallelGateway id="N_split" name="Параллельные действия" /><bpmn:task id="N_cook" name="Приготовить блюда" /><bpmn:task id="N_courier" name="Найти свободного курьера" /><bpmn:parallelGateway id="N_join" name="Оба действия завершены" /><bpmn:task id="N_handover" name="Передать заказ курьеру" /><bpmn:task id="N_deliver" name="Доставить заказ" /><bpmn:task id="N_confirm" name="Подтвердить получение и закрыть заказ" /><bpmn:endEvent id="N_end" name="Заказ доставлен" /><bpmn:sequenceFlow id="F_01" sourceRef="N_start" targetRef="N_select" /><bpmn:sequenceFlow id="F_02" sourceRef="N_select" targetRef="N_check" /><bpmn:sequenceFlow id="F_03" sourceRef="N_check" targetRef="N_avail" /><bpmn:sequenceFlow id="F_04" sourceRef="N_avail" targetRef="N_calc" name="Да" /><bpmn:sequenceFlow id="F_05" sourceRef="N_avail" targetRef="N_replace" name="Нет" /><bpmn:sequenceFlow id="F_06" sourceRef="N_replace" targetRef="N_accept" /><bpmn:sequenceFlow id="F_07" sourceRef="N_accept" targetRef="N_calc" name="Да" /><bpmn:sequenceFlow id="F_08" sourceRef="N_accept" targetRef="N_cancel1" name="Нет" /><bpmn:sequenceFlow id="F_09" sourceRef="N_calc" targetRef="N_pay" /><bpmn:sequenceFlow id="F_10" sourceRef="N_pay" targetRef="N_payok" /><bpmn:sequenceFlow id="F_11" sourceRef="N_payok" targetRef="N_restaurant" name="Да" /><bpmn:sequenceFlow id="F_12" sourceRef="N_payok" targetRef="N_retry" name="Нет" /><bpmn:sequenceFlow id="F_13" sourceRef="N_retry" targetRef="N_retryok" /><bpmn:sequenceFlow id="F_14" sourceRef="N_retryok" targetRef="N_pay" name="Да" /><bpmn:sequenceFlow id="F_15" sourceRef="N_retryok" targetRef="N_cancel2" name="Нет" /><bpmn:sequenceFlow id="F_16" sourceRef="N_restaurant" targetRef="N_restok" /><bpmn:sequenceFlow id="F_17" sourceRef="N_restok" targetRef="N_split" name="Да" /><bpmn:sequenceFlow id="F_18" sourceRef="N_restok" targetRef="N_refund" name="Нет" /><bpmn:sequenceFlow id="F_19" sourceRef="N_refund" targetRef="N_reject" /><bpmn:sequenceFlow id="F_20" sourceRef="N_split" targetRef="N_cook" /><bpmn:sequenceFlow id="F_21" sourceRef="N_split" targetRef="N_courier" /><bpmn:sequenceFlow id="F_22" sourceRef="N_cook" targetRef="N_join" /><bpmn:sequenceFlow id="F_23" sourceRef="N_courier" targetRef="N_join" /><bpmn:sequenceFlow id="F_24" sourceRef="N_join" targetRef="N_handover" /><bpmn:sequenceFlow id="F_25" sourceRef="N_handover" targetRef="N_deliver" /><bpmn:sequenceFlow id="F_26" sourceRef="N_deliver" targetRef="N_confirm" /><bpmn:sequenceFlow id="F_27" sourceRef="N_confirm" targetRef="N_end" /></bpmn:process><bpmndi:BPMNDiagram id="Diagram_1"><bpmndi:BPMNPlane id="Plane_1" bpmnElement="Process_FoodDelivery"><bpmndi:BPMNShape id="Shape_start" bpmnElement="N_start"><dc:Bounds x="80" y="400" width="50" height="50" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_select" bpmnElement="N_select"><dc:Bounds x="180" y="380" width="180" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_check" bpmnElement="N_check"><dc:Bounds x="410" y="380" width="190" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_avail" bpmnElement="N_avail"><dc:Bounds x="650" y="395" width="60" height="60" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_replace" bpmnElement="N_replace"><dc:Bounds x="590" y="100" width="200" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_accept" bpmnElement="N_accept"><dc:Bounds x="850" y="115" width="60" height="60" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_cancel1" bpmnElement="N_cancel1"><dc:Bounds x="1050" y="110" width="100" height="60" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_calc" bpmnElement="N_calc"><dc:Bounds x="850" y="380" width="200" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_pay" bpmnElement="N_pay"><dc:Bounds x="1100" y="380" width="190" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_payok" bpmnElement="N_payok"><dc:Bounds x="1350" y="395" width="60" height="60" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_retry" bpmnElement="N_retry"><dc:Bounds x="1290" y="760" width="190" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_retryok" bpmnElement="N_retryok"><dc:Bounds x="1540" y="775" width="60" height="60" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_cancel2" bpmnElement="N_cancel2"><dc:Bounds x="1740" y="770" width="100" height="60" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_restaurant" bpmnElement="N_restaurant"><dc:Bounds x="1510" y="380" width="190" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_restok" bpmnElement="N_restok"><dc:Bounds x="1760" y="395" width="60" height="60" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_refund" bpmnElement="N_refund"><dc:Bounds x="1900" y="760" width="190" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_reject" bpmnElement="N_reject"><dc:Bounds x="2150" y="770" width="100" height="60" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_split" bpmnElement="N_split"><dc:Bounds x="1990" y="395" width="60" height="60" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_cook" bpmnElement="N_cook"><dc:Bounds x="2140" y="190" width="190" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_courier" bpmnElement="N_courier"><dc:Bounds x="2140" y="630" width="190" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_join" bpmnElement="N_join"><dc:Bounds x="2390" y="395" width="60" height="60" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_handover" bpmnElement="N_handover"><dc:Bounds x="2520" y="380" width="190" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_deliver" bpmnElement="N_deliver"><dc:Bounds x="2750" y="380" width="180" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_confirm" bpmnElement="N_confirm"><dc:Bounds x="2970" y="380" width="200" height="90" /></bpmndi:BPMNShape><bpmndi:BPMNShape id="Shape_end" bpmnElement="N_end"><dc:Bounds x="3220" y="400" width="50" height="50" /></bpmndi:BPMNShape><bpmndi:BPMNEdge id="Edge_01" bpmnElement="F_01"><di:waypoint x="105" y="425" /><di:waypoint x="270" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_02" bpmnElement="F_02"><di:waypoint x="270" y="425" /><di:waypoint x="505" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_03" bpmnElement="F_03"><di:waypoint x="505" y="425" /><di:waypoint x="680" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_04" bpmnElement="F_04"><di:waypoint x="680" y="425" /><di:waypoint x="950" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_05" bpmnElement="F_05"><di:waypoint x="680" y="425" /><di:waypoint x="690" y="145" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_06" bpmnElement="F_06"><di:waypoint x="690" y="145" /><di:waypoint x="880" y="145" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_07" bpmnElement="F_07"><di:waypoint x="880" y="145" /><di:waypoint x="950" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_08" bpmnElement="F_08"><di:waypoint x="880" y="145" /><di:waypoint x="1100" y="140" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_09" bpmnElement="F_09"><di:waypoint x="950" y="425" /><di:waypoint x="1195" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_10" bpmnElement="F_10"><di:waypoint x="1195" y="425" /><di:waypoint x="1380" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_11" bpmnElement="F_11"><di:waypoint x="1380" y="425" /><di:waypoint x="1605" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_12" bpmnElement="F_12"><di:waypoint x="1380" y="425" /><di:waypoint x="1385" y="805" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_13" bpmnElement="F_13"><di:waypoint x="1385" y="805" /><di:waypoint x="1570" y="805" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_14" bpmnElement="F_14"><di:waypoint x="1570" y="805" /><di:waypoint x="1195" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_15" bpmnElement="F_15"><di:waypoint x="1570" y="805" /><di:waypoint x="1790" y="800" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_16" bpmnElement="F_16"><di:waypoint x="1605" y="425" /><di:waypoint x="1790" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_17" bpmnElement="F_17"><di:waypoint x="1790" y="425" /><di:waypoint x="2020" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_18" bpmnElement="F_18"><di:waypoint x="1790" y="425" /><di:waypoint x="1995" y="805" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_19" bpmnElement="F_19"><di:waypoint x="1995" y="805" /><di:waypoint x="2200" y="800" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_20" bpmnElement="F_20"><di:waypoint x="2020" y="425" /><di:waypoint x="2235" y="235" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_21" bpmnElement="F_21"><di:waypoint x="2020" y="425" /><di:waypoint x="2235" y="675" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_22" bpmnElement="F_22"><di:waypoint x="2235" y="235" /><di:waypoint x="2420" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_23" bpmnElement="F_23"><di:waypoint x="2235" y="675" /><di:waypoint x="2420" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_24" bpmnElement="F_24"><di:waypoint x="2420" y="425" /><di:waypoint x="2615" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_25" bpmnElement="F_25"><di:waypoint x="2615" y="425" /><di:waypoint x="2840" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_26" bpmnElement="F_26"><di:waypoint x="2840" y="425" /><di:waypoint x="3070" y="425" /></bpmndi:BPMNEdge><bpmndi:BPMNEdge id="Edge_27" bpmnElement="F_27"><di:waypoint x="3070" y="425" /><di:waypoint x="3245" y="425" /></bpmndi:BPMNEdge></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_FoodDelivery" targetNamespace="https://example.org/food-delivery">
+  <bpmn:process id="Process_FoodDelivery" name="Заказ еды с доставкой" isExecutable="false">
+    <bpmn:startEvent id="N_start" name="Начало" />
+    <bpmn:task id="N_select" name="Выбрать блюда и оформить корзину" />
+    <bpmn:task id="N_check" name="Проверить наличие блюд и адрес" />
+    <bpmn:exclusiveGateway id="N_avail" name="Все позиции доступны?" />
+    <bpmn:task id="N_replace" name="Предложить замену или удаление позиции" />
+    <bpmn:exclusiveGateway id="N_accept" name="Клиент согласен?" />
+    <bpmn:endEvent id="N_cancel1" name="Заказ отменён" />
+    <bpmn:task id="N_calc" name="Рассчитать стоимость и создать заказ" />
+    <bpmn:task id="N_pay" name="Запросить и обработать оплату" />
+    <bpmn:exclusiveGateway id="N_payok" name="Оплата успешна?" />
+    <bpmn:task id="N_retry" name="Предложить повторить оплату" />
+    <bpmn:exclusiveGateway id="N_retryok" name="Повторить попытку?" />
+    <bpmn:endEvent id="N_cancel2" name="Оплата не выполнена" />
+    <bpmn:task id="N_restaurant" name="Передать заказ ресторану" />
+    <bpmn:exclusiveGateway id="N_restok" name="Ресторан принял заказ?" />
+    <bpmn:task id="N_refund" name="Отменить заказ и вернуть оплату" />
+    <bpmn:endEvent id="N_reject" name="Заказ отклонён" />
+    <bpmn:parallelGateway id="N_split" name="Параллельные действия" />
+    <bpmn:task id="N_cook" name="Приготовить блюда" />
+    <bpmn:task id="N_courier" name="Найти свободного курьера" />
+    <bpmn:parallelGateway id="N_join" name="Оба действия завершены" />
+    <bpmn:task id="N_handover" name="Передать заказ курьеру" />
+    <bpmn:task id="N_deliver" name="Доставить заказ" />
+    <bpmn:task id="N_confirm" name="Подтвердить получение и закрыть заказ" />
+    <bpmn:endEvent id="N_end" name="Заказ доставлен" />
+    <bpmn:sequenceFlow id="F_01" sourceRef="N_start" targetRef="N_select" />
+    <bpmn:sequenceFlow id="F_02" sourceRef="N_select" targetRef="N_check" />
+    <bpmn:sequenceFlow id="F_03" sourceRef="N_check" targetRef="N_avail" />
+    <bpmn:sequenceFlow id="F_04" sourceRef="N_avail" targetRef="N_calc" name="Да" />
+    <bpmn:sequenceFlow id="F_05" sourceRef="N_avail" targetRef="N_replace" name="Нет" />
+    <bpmn:sequenceFlow id="F_06" sourceRef="N_replace" targetRef="N_accept" />
+    <bpmn:sequenceFlow id="F_07" sourceRef="N_accept" targetRef="N_calc" name="Да" />
+    <bpmn:sequenceFlow id="F_08" sourceRef="N_accept" targetRef="N_cancel1" name="Нет" />
+    <bpmn:sequenceFlow id="F_09" sourceRef="N_calc" targetRef="N_pay" />
+    <bpmn:sequenceFlow id="F_10" sourceRef="N_pay" targetRef="N_payok" />
+    <bpmn:sequenceFlow id="F_11" sourceRef="N_payok" targetRef="N_restaurant" name="Да" />
+    <bpmn:sequenceFlow id="F_12" sourceRef="N_payok" targetRef="N_retry" name="Нет" />
+    <bpmn:sequenceFlow id="F_13" sourceRef="N_retry" targetRef="N_retryok" />
+    <bpmn:sequenceFlow id="F_14" sourceRef="N_retryok" targetRef="N_pay" name="Да" />
+    <bpmn:sequenceFlow id="F_15" sourceRef="N_retryok" targetRef="N_cancel2" name="Нет" />
+    <bpmn:sequenceFlow id="F_16" sourceRef="N_restaurant" targetRef="N_restok" />
+    <bpmn:sequenceFlow id="F_17" sourceRef="N_restok" targetRef="N_split" name="Да" />
+    <bpmn:sequenceFlow id="F_18" sourceRef="N_restok" targetRef="N_refund" name="Нет" />
+    <bpmn:sequenceFlow id="F_19" sourceRef="N_refund" targetRef="N_reject" />
+    <bpmn:sequenceFlow id="F_20" sourceRef="N_split" targetRef="N_cook" />
+    <bpmn:sequenceFlow id="F_21" sourceRef="N_split" targetRef="N_courier" />
+    <bpmn:sequenceFlow id="F_22" sourceRef="N_cook" targetRef="N_join" />
+    <bpmn:sequenceFlow id="F_23" sourceRef="N_courier" targetRef="N_join" />
+    <bpmn:sequenceFlow id="F_24" sourceRef="N_join" targetRef="N_handover" />
+    <bpmn:sequenceFlow id="F_25" sourceRef="N_handover" targetRef="N_deliver" />
+    <bpmn:sequenceFlow id="F_26" sourceRef="N_deliver" targetRef="N_confirm" />
+    <bpmn:sequenceFlow id="F_27" sourceRef="N_confirm" targetRef="N_end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Process_FoodDelivery">
+      <bpmndi:BPMNShape id="Shape_start" bpmnElement="N_start">
+        <dc:Bounds x="80" y="400" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_select" bpmnElement="N_select">
+        <dc:Bounds x="180" y="380" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_check" bpmnElement="N_check">
+        <dc:Bounds x="410" y="380" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_avail" bpmnElement="N_avail">
+        <dc:Bounds x="650" y="395" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_replace" bpmnElement="N_replace">
+        <dc:Bounds x="590" y="100" width="200" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_accept" bpmnElement="N_accept">
+        <dc:Bounds x="850" y="115" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_cancel1" bpmnElement="N_cancel1">
+        <dc:Bounds x="1050" y="110" width="100" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_calc" bpmnElement="N_calc">
+        <dc:Bounds x="850" y="380" width="200" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_pay" bpmnElement="N_pay">
+        <dc:Bounds x="1100" y="380" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_payok" bpmnElement="N_payok">
+        <dc:Bounds x="1350" y="395" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_retry" bpmnElement="N_retry">
+        <dc:Bounds x="1290" y="760" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_retryok" bpmnElement="N_retryok">
+        <dc:Bounds x="1540" y="775" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_cancel2" bpmnElement="N_cancel2">
+        <dc:Bounds x="1740" y="770" width="100" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_restaurant" bpmnElement="N_restaurant">
+        <dc:Bounds x="1510" y="380" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_restok" bpmnElement="N_restok">
+        <dc:Bounds x="1760" y="395" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_refund" bpmnElement="N_refund">
+        <dc:Bounds x="1900" y="760" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_reject" bpmnElement="N_reject">
+        <dc:Bounds x="2150" y="770" width="100" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_split" bpmnElement="N_split">
+        <dc:Bounds x="1990" y="395" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_cook" bpmnElement="N_cook">
+        <dc:Bounds x="2140" y="190" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_courier" bpmnElement="N_courier">
+        <dc:Bounds x="2140" y="630" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_join" bpmnElement="N_join">
+        <dc:Bounds x="2390" y="395" width="60" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_handover" bpmnElement="N_handover">
+        <dc:Bounds x="2520" y="380" width="190" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_deliver" bpmnElement="N_deliver">
+        <dc:Bounds x="2750" y="380" width="180" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_confirm" bpmnElement="N_confirm">
+        <dc:Bounds x="2970" y="380" width="200" height="90" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_end" bpmnElement="N_end">
+        <dc:Bounds x="3220" y="400" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_01" bpmnElement="F_01">
+        <di:waypoint x="105" y="425" />
+        <di:waypoint x="270" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_02" bpmnElement="F_02">
+        <di:waypoint x="270" y="425" />
+        <di:waypoint x="505" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_03" bpmnElement="F_03">
+        <di:waypoint x="505" y="425" />
+        <di:waypoint x="680" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_04" bpmnElement="F_04">
+        <di:waypoint x="680" y="425" />
+        <di:waypoint x="950" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_05" bpmnElement="F_05">
+        <di:waypoint x="680" y="425" />
+        <di:waypoint x="690" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_06" bpmnElement="F_06">
+        <di:waypoint x="690" y="145" />
+        <di:waypoint x="880" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_07" bpmnElement="F_07">
+        <di:waypoint x="880" y="145" />
+        <di:waypoint x="950" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_08" bpmnElement="F_08">
+        <di:waypoint x="880" y="145" />
+        <di:waypoint x="1100" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_09" bpmnElement="F_09">
+        <di:waypoint x="950" y="425" />
+        <di:waypoint x="1195" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_10" bpmnElement="F_10">
+        <di:waypoint x="1195" y="425" />
+        <di:waypoint x="1380" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_11" bpmnElement="F_11">
+        <di:waypoint x="1380" y="425" />
+        <di:waypoint x="1605" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_12" bpmnElement="F_12">
+        <di:waypoint x="1380" y="425" />
+        <di:waypoint x="1385" y="805" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_13" bpmnElement="F_13">
+        <di:waypoint x="1385" y="805" />
+        <di:waypoint x="1570" y="805" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_14" bpmnElement="F_14">
+        <di:waypoint x="1570" y="805" />
+        <di:waypoint x="1195" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_15" bpmnElement="F_15">
+        <di:waypoint x="1570" y="805" />
+        <di:waypoint x="1790" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_16" bpmnElement="F_16">
+        <di:waypoint x="1605" y="425" />
+        <di:waypoint x="1790" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_17" bpmnElement="F_17">
+        <di:waypoint x="1790" y="425" />
+        <di:waypoint x="2020" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_18" bpmnElement="F_18">
+        <di:waypoint x="1790" y="425" />
+        <di:waypoint x="1995" y="805" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_19" bpmnElement="F_19">
+        <di:waypoint x="1995" y="805" />
+        <di:waypoint x="2200" y="800" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_20" bpmnElement="F_20">
+        <di:waypoint x="2020" y="425" />
+        <di:waypoint x="2235" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_21" bpmnElement="F_21">
+        <di:waypoint x="2020" y="425" />
+        <di:waypoint x="2235" y="675" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_22" bpmnElement="F_22">
+        <di:waypoint x="2235" y="235" />
+        <di:waypoint x="2420" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_23" bpmnElement="F_23">
+        <di:waypoint x="2235" y="675" />
+        <di:waypoint x="2420" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_24" bpmnElement="F_24">
+        <di:waypoint x="2420" y="425" />
+        <di:waypoint x="2615" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_25" bpmnElement="F_25">
+        <di:waypoint x="2615" y="425" />
+        <di:waypoint x="2840" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_26" bpmnElement="F_26">
+        <di:waypoint x="2840" y="425" />
+        <di:waypoint x="3070" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_27" bpmnElement="F_27">
+        <di:waypoint x="3070" y="425" />
+        <di:waypoint x="3245" y="425" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

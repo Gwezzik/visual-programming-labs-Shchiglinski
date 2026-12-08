@@ -1,0 +1,144 @@
+[
+  {
+    "id": "32918df0cd314a4a",
+    "type": "tab",
+    "label": "ЛР2.07 — MQTT public broker",
+    "disabled": false,
+    "info": "Публикация случайного значения раз в 5 секунд и приём этого же сообщения.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "env": []
+  },
+  {
+    "id": "986ef41d89e644d8",
+    "type": "mqtt-broker",
+    "name": "HiveMQ public broker",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "shchiglinski-lab2",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "790d57109fb24c0c",
+    "type": "inject",
+    "z": "32918df0cd314a4a",
+    "name": "Публиковать каждые 5 секунд",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "student/shchiglinski/GROUP_CODE/lab2/temperature",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 150,
+    "wires": [
+      [
+        "a666a7e1eca34f06"
+      ]
+    ]
+  },
+  {
+    "id": "a666a7e1eca34f06",
+    "type": "function",
+    "z": "32918df0cd314a4a",
+    "name": "Сгенерировать случайную температуру",
+    "func": "const value = Number((18 + Math.random() * 10).toFixed(1));\nmsg.topic = \"student/shchiglinski/GROUP_CODE/lab2/temperature\";\nmsg.payload = JSON.stringify({\n    student: \"Shchiglinski\",\n    group: \"GROUP_CODE\",\n    sensor: \"temperature\",\n    value: value,\n    createdAt: new Date().toISOString()\n});\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 150,
+    "wires": [
+      [
+        "a406708f9183427c"
+      ]
+    ]
+  },
+  {
+    "id": "a406708f9183427c",
+    "type": "mqtt out",
+    "z": "32918df0cd314a4a",
+    "name": "Publish to public MQTT",
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "986ef41d89e644d8",
+    "x": 650,
+    "y": 150,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "cd4936737b924375",
+    "type": "mqtt in",
+    "z": "32918df0cd314a4a",
+    "name": "Subscribe to same topic",
+    "topic": "student/shchiglinski/GROUP_CODE/lab2/temperature",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "986ef41d89e644d8",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 370,
+    "y": 300,
+    "wires": [
+      [
+        "5482f657eca2461c"
+      ]
+    ]
+  },
+  {
+    "id": "5482f657eca2461c",
+    "type": "debug",
+    "z": "32918df0cd314a4a",
+    "name": "Полученное MQTT-сообщение",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 650,
+    "y": 300,
+    "wires": []
+  }
+]

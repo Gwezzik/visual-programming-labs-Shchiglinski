@@ -1,0 +1,154 @@
+[
+  {
+    "id": "5280a7dd3284446f",
+    "type": "tab",
+    "label": "ЛР2.08 — REST GET endpoints",
+    "disabled": false,
+    "info": "Три GET endpoint: text, info и items/:id с ответами 200, 400 и 404.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "env": []
+  },
+  {
+    "id": "0b4b7086a2bd4ac5",
+    "type": "http in",
+    "z": "5280a7dd3284446f",
+    "name": "GET /api/text",
+    "url": "/api/text",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "453d2671b1a8483b"
+      ]
+    ]
+  },
+  {
+    "id": "453d2671b1a8483b",
+    "type": "function",
+    "z": "5280a7dd3284446f",
+    "name": "Вернуть простой текст",
+    "func": "msg.statusCode = 200;\nmsg.headers = { \"Content-Type\": \"text/plain; charset=utf-8\" };\nmsg.payload = \"Node-RED API is working — ЛР2, Щиглинский Яков.\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 100,
+    "wires": [
+      [
+        "c047ed3f0d2940c4"
+      ]
+    ]
+  },
+  {
+    "id": "c047ed3f0d2940c4",
+    "type": "http response",
+    "z": "5280a7dd3284446f",
+    "name": "HTTP 200 text/plain",
+    "statusCode": "",
+    "headers": {},
+    "x": 690,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "b3049095765e4037",
+    "type": "http in",
+    "z": "5280a7dd3284446f",
+    "name": "GET /api/info",
+    "url": "/api/info",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 210,
+    "wires": [
+      [
+        "1dd6ec8a293f4457"
+      ]
+    ]
+  },
+  {
+    "id": "1dd6ec8a293f4457",
+    "type": "function",
+    "z": "5280a7dd3284446f",
+    "name": "Вернуть JSON с двумя полями",
+    "func": "msg.statusCode = 200;\nmsg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\nmsg.payload = {\n    student: \"Щиглинский Яков\",\n    course: \"Технологии визуального программирования\"\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 210,
+    "wires": [
+      [
+        "9d5937585c074fb6"
+      ]
+    ]
+  },
+  {
+    "id": "9d5937585c074fb6",
+    "type": "http response",
+    "z": "5280a7dd3284446f",
+    "name": "HTTP 200 application/json",
+    "statusCode": "",
+    "headers": {},
+    "x": 690,
+    "y": 210,
+    "wires": []
+  },
+  {
+    "id": "7e6eb94fe08546ea",
+    "type": "http in",
+    "z": "5280a7dd3284446f",
+    "name": "GET /api/items/:id",
+    "url": "/api/items/:id",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 340,
+    "wires": [
+      [
+        "03ae370d5f6b4ca4"
+      ]
+    ]
+  },
+  {
+    "id": "03ae370d5f6b4ca4",
+    "type": "function",
+    "z": "5280a7dd3284446f",
+    "name": "Проверить path param id",
+    "func": "const rawId = msg.req && msg.req.params ? msg.req.params.id : \"\";\nconst id = Number(rawId);\nconst items = {\n    1: { id: 1, name: \"Temperature sensor\", category: \"IoT\" },\n    2: { id: 2, name: \"Humidity sensor\", category: \"IoT\" }\n};\nmsg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\n\nif (rawId.trim() === \"\" || !Number.isInteger(id) || id <= 0) {\n    msg.statusCode = 400;\n    msg.payload = { error: \"Invalid id. Use a positive integer.\", received: rawId };\n} else if (!Object.prototype.hasOwnProperty.call(items, id)) {\n    msg.statusCode = 404;\n    msg.payload = { error: \"Item not found.\", requestedId: id };\n} else {\n    msg.statusCode = 200;\n    msg.payload = items[id];\n}\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 340,
+    "wires": [
+      [
+        "8847d466ea5b4ff8"
+      ]
+    ]
+  },
+  {
+    "id": "8847d466ea5b4ff8",
+    "type": "http response",
+    "z": "5280a7dd3284446f",
+    "name": "HTTP 200 / 400 / 404",
+    "statusCode": "",
+    "headers": {},
+    "x": 690,
+    "y": 340,
+    "wires": []
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "d9e8bf3408de4997",
+    "type": "tab",
+    "label": "ЛР2.10 — Telegram bot",
+    "disabled": false,
+    "info": "Команды /start и /status, а также echo-ответ.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "env": []
+  },
+  {
+    "id": "9b5f721a87cb4b22",
+    "type": "telegram bot",
+    "botname": "tvl_lab2_shchiglinski_bot",
+    "usernames": "",
+    "chatids": "",
+    "baseapiurl": "",
+    "updatemode": "polling",
+    "pollinterval": "300",
+    "usesocks": false,
+    "sockshost": "",
+    "socksport": "1080",
+    "socksusername": "",
+    "sockspassword": "",
+    "verboselogging": false
+  },
+  {
+    "id": "d9949835f702440b",
+    "type": "telegram receiver",
+    "z": "d9e8bf3408de4997",
+    "name": "Получить входящее сообщение",
+    "bot": "9b5f721a87cb4b22",
+    "saveDataDir": "",
+    "filterCommands": false,
+    "x": 160,
+    "y": 160,
+    "wires": [
+      [
+        "29f50ccb71074523"
+      ]
+    ]
+  },
+  {
+    "id": "29f50ccb71074523",
+    "type": "function",
+    "z": "d9e8bf3408de4997",
+    "name": "Маршрутизация /start /status и echo",
+    "func": "const incoming = msg.payload || {};\nconst text = String(incoming.content === undefined ? \"\" : incoming.content);\nlet reply;\n\nif (text.startsWith(\"/start\")) {\n    reply = \"Здравствуйте! Это учебный бот ЛР2. Команды: /start и /status. Любое другое сообщение я повторю.\";\n} else if (text.startsWith(\"/status\")) {\n    reply = \"Статус: Node-RED учебный бот активен. Студент: Щиглинский Яков. Группа: GROUP_CODE.\";\n} else {\n    reply = \"Echo: \" + text;\n}\n\nmsg.payload = {\n    chatId: incoming.chatId,\n    type: \"message\",\n    content: reply\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 160,
+    "wires": [
+      [
+        "bdda92cb24b348cc"
+      ]
+    ]
+  },
+  {
+    "id": "bdda92cb24b348cc",
+    "type": "telegram sender",
+    "z": "d9e8bf3408de4997",
+    "name": "Ответить в тот же чат",
+    "bot": "",
+    "haserroroutput": false,
+    "outputs": 1,
+    "x": 730,
+    "y": 160,
+    "wires": [
+      []
+    ]
+  }
+]

@@ -1,0 +1,216 @@
+[
+  {
+    "id": "61e1f1123fba4b09",
+    "type": "tab",
+    "label": "ЛР2.11 — File read/write",
+    "disabled": false,
+    "info": "Запись JSONL и чтение того же файла через отдельную ветку.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "env": []
+  },
+  {
+    "id": "665d8b14f7a24457",
+    "type": "inject",
+    "z": "61e1f1123fba4b09",
+    "name": "Записать новую строку JSONL",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.5,
+    "topic": "lab2/shchiglinski/GROUP_CODE/files/write",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 130,
+    "wires": [
+      [
+        "ca5f7fc49c1c4672"
+      ]
+    ]
+  },
+  {
+    "id": "ca5f7fc49c1c4672",
+    "type": "function",
+    "z": "61e1f1123fba4b09",
+    "name": "Подготовить JSON и путь",
+    "func": "msg.filename = \"/data/lab2/storage/telemetry.jsonl\";\nmsg.payload = JSON.stringify({\n    student: \"Щиглинский Яков\",\n    group: \"GROUP_CODE\",\n    value: Number((18 + Math.random() * 10).toFixed(1)),\n    savedAt: new Date().toISOString()\n});\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 130,
+    "wires": [
+      [
+        "02d7ac220559448a"
+      ]
+    ]
+  },
+  {
+    "id": "02d7ac220559448a",
+    "type": "file",
+    "z": "61e1f1123fba4b09",
+    "name": "Append JSONL to /data",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "none",
+    "x": 660,
+    "y": 130,
+    "wires": [
+      [
+        "57fcc2c349534444"
+      ]
+    ]
+  },
+  {
+    "id": "57fcc2c349534444",
+    "type": "debug",
+    "z": "61e1f1123fba4b09",
+    "name": "Результат записи",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 900,
+    "y": 130,
+    "wires": []
+  },
+  {
+    "id": "f4ab571a73d44a4b",
+    "type": "inject",
+    "z": "61e1f1123fba4b09",
+    "name": "Прочитать файл",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.5,
+    "topic": "lab2/shchiglinski/GROUP_CODE/files/read",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 290,
+    "wires": [
+      [
+        "b676a9defa754cca"
+      ]
+    ]
+  },
+  {
+    "id": "b676a9defa754cca",
+    "type": "function",
+    "z": "61e1f1123fba4b09",
+    "name": "Указать путь к файлу",
+    "func": "msg.filename = \"/data/lab2/storage/telemetry.jsonl\";\nmsg.payload = \"\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 290,
+    "wires": [
+      [
+        "d8bb1b91cb0547e4"
+      ]
+    ]
+  },
+  {
+    "id": "d8bb1b91cb0547e4",
+    "type": "file in",
+    "z": "61e1f1123fba4b09",
+    "name": "Read JSONL as UTF-8",
+    "filename": "filename",
+    "filenameType": "msg",
+    "format": "utf8",
+    "chunk": false,
+    "sendError": false,
+    "encoding": "none",
+    "allProps": false,
+    "x": 660,
+    "y": 290,
+    "wires": [
+      [
+        "a3e8196ff0f8462d"
+      ]
+    ]
+  },
+  {
+    "id": "a3e8196ff0f8462d",
+    "type": "debug",
+    "z": "61e1f1123fba4b09",
+    "name": "Содержимое файла",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 900,
+    "y": 290,
+    "wires": []
+  },
+  {
+    "id": "c4d8bcb895eb40b3",
+    "type": "catch",
+    "z": "61e1f1123fba4b09",
+    "name": "Ошибки файловой системы",
+    "scope": [
+      "02d7ac220559448a",
+      "d8bb1b91cb0547e4"
+    ],
+    "uncaught": false,
+    "x": 670,
+    "y": 400,
+    "wires": [
+      [
+        "7bf1372c64a74540"
+      ]
+    ]
+  },
+  {
+    "id": "7bf1372c64a74540",
+    "type": "debug",
+    "z": "61e1f1123fba4b09",
+    "name": "Ошибка чтения/записи",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 900,
+    "y": 400,
+    "wires": []
+  }
+]

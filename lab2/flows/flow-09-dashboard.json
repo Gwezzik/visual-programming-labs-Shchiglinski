@@ -1,0 +1,147 @@
+[
+  {
+    "id": "b016294e9cea492c",
+    "type": "tab",
+    "label": "ЛР2.09 — Dashboard sensor",
+    "disabled": false,
+    "info": "Генератор температуры обновляет Gauge и Chart.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "env": []
+  },
+  {
+    "id": "dbaefcbf856a4ac0",
+    "type": "ui_tab",
+    "name": "ЛР2 — мониторинг",
+    "icon": "dashboard",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "47b6c919e11f4048",
+    "type": "ui_group",
+    "name": "Датчик температуры",
+    "tab": "dbaefcbf856a4ac0",
+    "order": 1,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "2ba05eac724e437d",
+    "type": "inject",
+    "z": "b016294e9cea492c",
+    "name": "Обновление датчика каждые 5 секунд",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "lab2/shchiglinski/GROUP_CODE/dashboard",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 170,
+    "wires": [
+      [
+        "eba0a2bbe3334519"
+      ]
+    ]
+  },
+  {
+    "id": "eba0a2bbe3334519",
+    "type": "function",
+    "z": "b016294e9cea492c",
+    "name": "Сымитировать датчик температуры",
+    "func": "const temperature = Number((18 + Math.random() * 10).toFixed(1));\nmsg.topic = \"Температура, °C\";\nmsg.payload = temperature;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 170,
+    "wires": [
+      [
+        "c3195e11d3584233",
+        "e97993f3f2514192"
+      ]
+    ]
+  },
+  {
+    "id": "c3195e11d3584233",
+    "type": "ui_gauge",
+    "z": "b016294e9cea492c",
+    "name": "Gauge — температура",
+    "group": "47b6c919e11f4048",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "gtype": "gage",
+    "title": "Температура",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": 10,
+    "max": 40,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "25",
+    "seg2": "32",
+    "diff": false,
+    "className": "",
+    "x": 650,
+    "y": 130,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "e97993f3f2514192",
+    "type": "ui_chart",
+    "z": "b016294e9cea492c",
+    "name": "Chart — история температуры",
+    "group": "47b6c919e11f4048",
+    "order": 2,
+    "width": 12,
+    "height": 5,
+    "label": "История температуры",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Ожидание данных...",
+    "dot": false,
+    "ymin": "10",
+    "ymax": "40",
+    "removeOlder": "1",
+    "removeOlderPoints": "",
+    "removeOlderUnit": "3600",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#1f77b4",
+      "#aec7e8",
+      "#ff7f0e"
+    ],
+    "outputs": 1,
+    "className": "",
+    "x": 650,
+    "y": 230,
+    "wires": [
+      []
+    ]
+  }
+]

@@ -1,0 +1,194 @@
+{
+  "name": "Lab4 10 — Redis DELETE and verify absence — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bdff900b-8ff7-4477-bdbb-a4cf5a5c8371",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "shchiglinski"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "id": "c1da3286-e0e7-43e0-9192-5e88672d761d",
+      "name": "Redis — Delete surname key",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "keys",
+        "keyPattern": "shchiglinski",
+        "getValues": false
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        500,
+        0
+      ],
+      "id": "59bf486c-ea95-42fe-85f4-c8bb01310f2f",
+      "name": "Redis — Keys exact key check",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const keys = Array.isArray($json.keys) ? $json.keys : [];\nconst exists = keys.includes('shchiglinski');\n\nreturn [{\n  json: {\n    student: 'Щиглинский Яков',\n    group: 'УИР-241',\n    key: 'shchiglinski',\n    keys,\n    exists,\n    status: exists ? 'PRESENT' : 'ABSENT',\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        0
+      ],
+      "id": "6a10bff7-dcf4-4b78-b5a8-00cbf0518388",
+      "name": "Verify key absence"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5051bc8d-75ef-4dba-a3df-cdd6a5b85e83",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ABSENT",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1020,
+        0
+      ],
+      "id": "83743abf-bbbb-4c9a-bca3-bf929a848508",
+      "name": "IF — key is absent"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        -120
+      ],
+      "id": "19d43873-4617-4a53-ab0f-e138f23e47c2",
+      "name": "TRUE — key absent (success)"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        120
+      ],
+      "id": "fb0d3b8f-9a8c-4662-ab0a-86bb7e3add3c",
+      "name": "FALSE — key still exists"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Redis — Delete surname key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis — Delete surname key": {
+      "main": [
+        [
+          {
+            "node": "Redis — Keys exact key check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis — Keys exact key check": {
+      "main": [
+        [
+          {
+            "node": "Verify key absence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify key absence": {
+      "main": [
+        [
+          {
+            "node": "IF — key is absent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — key is absent": {
+      "main": [
+        [
+          {
+            "node": "TRUE — key absent (success)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "FALSE — key still exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1a2e27b8-4d84-4f9b-9c4d-9e29755d84e7",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "bd55b4b6-e6f6-40c7-b76a-d632ad90ffbd",
+  "tags": [],
+  "description": "Удаляет ключ и проверяет его отсутствие через Redis Keys + IF. В текущем встроенном Redis node нет отдельной операции Exists."
+}

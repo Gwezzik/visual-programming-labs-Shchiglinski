@@ -1,0 +1,92 @@
+{
+  "name": "Lab4 09 — Redis SET and GET — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a4504d26-dd21-49af-9393-fbf059c80b03",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "shchiglinski",
+        "value": "Lab4 Redis test — Щиглинский Яков, УИР-241",
+        "keyType": "string",
+        "expire": false
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        240,
+        0
+      ],
+      "id": "b4aee260-c03b-4948-956e-b512a0a72c42",
+      "name": "Redis — Set surname key",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "value",
+        "key": "shchiglinski",
+        "keyType": "string",
+        "options": {
+          "dotNotation": false
+        }
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "8064d15e-e73c-4a6c-a550-3c6ec50ad173",
+      "name": "Redis — Get surname key",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Redis — Set surname key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis — Set surname key": {
+      "main": [
+        [
+          {
+            "node": "Redis — Get surname key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4c7fcd73-a64c-424b-b4a8-352fb3a9fa0d",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "57652950-3551-4a87-b919-4b74259c7d9a",
+  "tags": [],
+  "description": "Создаёт строковый ключ shchiglinski и затем читает его значение. Требуется Redis credential."
+}

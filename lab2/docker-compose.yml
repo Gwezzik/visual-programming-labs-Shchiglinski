@@ -1,0 +1,11 @@
+services:
+  node-red:
+    image: nodered/node-red:latest
+    container_name: node-red-lab2
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Amsterdam
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./node-red-data:/data

@@ -37,3 +37,17 @@ git remote add origin https://github.com/<ВАШ_GITHUB_LOGIN>/visual-programmin
 git push -u origin main
 ```
 Замени `<ВАШ_GITHUB_LOGIN>` на свой логин GitHub.
+
+
+## Лабораторная работа №2 — Node-RED
+
+Папка `lab2/` содержит 12 обязательных потоков Node-RED, дополнительную ачивку №16 (Subflow для работы с файлами), документацию API, отчёт, Docker Compose-конфигурацию, скрипт проверки JSON-потоков и отдельную инструкцию по защите.
+
+Запуск:
+```bash
+cd lab2
+docker compose up -d
+```
+Редактор: http://localhost:1880
+
+Импортируй файлы из `lab2/flows/` по одному через Menu → Import. Дополнительные пакеты описаны в `lab2/node-red-data/package.json`.

@@ -1,0 +1,10 @@
+{
+  "name": "shchiglinski-lab2-node-red-userdir",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Дополнительные ноды для лабораторной работы №2",
+  "dependencies": {
+    "node-red-dashboard": "3.6.6",
+    "node-red-contrib-telegrambot": "19.0.5"
+  }
+}

@@ -1,0 +1,10 @@
+b5a4311 docs(lab3): add step-by-step defense guide and evidence checklist
+8488644 docs(lab3): document DummyJSON API Connector CRUD
+1751fae docs(lab3): specify Bubble data model and CRUD workflows
+15c87cd docs(lab3): add Bubble RecipeBook concept and prompts
+e797d1b chore(lab2): set group code УИР-241
+6b09e38 Record static validation and Git evidence
+df35dae Add Lab 2 defense guide
+dfbeed1 Add API documentation report and flow validation
+d0912c8 Implement achievement 16 reusable file subflow
+0d5fda8 Add MQTT REST Dashboard Telegram files and context flows

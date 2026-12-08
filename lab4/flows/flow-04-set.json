@@ -1,0 +1,103 @@
+{
+  "name": "Lab4 04 — Set node fields and timestamp — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f7a381d0-bfeb-499f-bf2c-2dd5aa38b482",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "29ebffc9-cae5-496a-91f4-cf048ca8f486",
+              "name": "topic",
+              "value": "lab4/Shchiglinski/set-demo",
+              "type": "string"
+            },
+            {
+              "id": "390dcc20-6c6b-4063-8286-4a3fbb7d2a31",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "b5051bed-4bb2-4f98-b60d-8f4e2214f647",
+              "name": "payload",
+              "value": "Щиглинский Яков / УИР-241",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "id": "9328e290-66a7-49f6-9bb9-2f54b75e2387",
+      "name": "Set Message Fields"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const completeMsg = $input.first().json;\nconsole.log('Complete msg object:', JSON.stringify(completeMsg, null, 2));\nreturn [{ json: { completeMsg } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "id": "4635d5dd-7590-4e6a-9f52-da3c8fad0012",
+      "name": "Code — Complete Message Object"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Message Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Message Fields": {
+      "main": [
+        [
+          {
+            "node": "Code — Complete Message Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7d07ec03-a989-4e83-91c9-04637e01f3b6",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "66945aaf-c835-4337-b7c2-ba0a510f28b9",
+  "tags": [],
+  "description": "Set создаёт topic, timestamp и payload; Code показывает полный объект сообщения."
+}

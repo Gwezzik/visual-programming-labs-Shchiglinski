@@ -1,0 +1,89 @@
+{
+  "name": "Lab4 05 — HTTP Request public API — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d1e8958a-4bbf-4cf5-9291-7fafa47c0c92",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.chucknorris.io/jokes/random",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "6cb7aaad-25e7-42a5-8fb5-9dc5504007a1",
+      "name": "HTTP Request — Chuck Norris API",
+      "notes": "Публичный GET API без регистрации и API-токена.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const response = $input.first().json;\nreturn [{\n  json: {\n    student: 'Щиглинский Яков',\n    group: 'УИР-241',\n    source: 'api.chucknorris.io',\n    joke: response.value ?? null,\n    categories: response.categories ?? [],\n    fetchedAt: new Date().toISOString(),\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "526eb595-3246-47b9-8574-a51595ba31b3",
+      "name": "Normalize API Response"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request — Chuck Norris API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request — Chuck Norris API": {
+      "main": [
+        [
+          {
+            "node": "Normalize API Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bc88b931-ac50-4abf-a0c9-4e94bf203f90",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "29b99608-64b4-43a6-bab5-c82bc4c57cce",
+  "tags": [],
+  "description": "Получает случайный JSON-ответ через HTTP GET и нормализует его в Code."
+}

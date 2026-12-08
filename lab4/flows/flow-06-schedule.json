@@ -1,0 +1,66 @@
+{
+  "name": "Lab4 06 — Schedule every 5 minutes — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e8066f17-8133-40b0-91b4-924e011773a6",
+      "name": "Schedule Trigger — every 5 minutes",
+      "notes": "Для автоматического запуска workflow нужно сохранить и опубликовать его.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{\n  json: {\n    timestamp: new Date().toISOString(),\n    student: 'Щиглинский Яков',\n    group: 'УИР-241',\n    event: 'Schedule Trigger fired',\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        300,
+        0
+      ],
+      "id": "28e21a24-d3fc-46f3-b35a-6865f892f2cb",
+      "name": "Return Current Time"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger — every 5 minutes": {
+      "main": [
+        [
+          {
+            "node": "Return Current Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "545b9c38-1d8c-4840-a488-71e8e1bc61ab",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "9687615d-e909-41be-91eb-c277c34240c9",
+  "tags": [],
+  "description": "Schedule Trigger запускает Code каждые пять минут. После импорта workflow нужно опубликовать."
+}

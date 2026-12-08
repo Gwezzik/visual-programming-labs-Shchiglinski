@@ -109,7 +109,7 @@
     "type": "tab",
     "label": "Ачивка 16 — Flow A: запись через subflow",
     "disabled": false,
-    "info": "Первое использование reusable subflow: запись по пути из msg.filename.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "info": "Первое использование reusable subflow: запись по пути из msg.filename.\nСтудент: Щиглинский Яков. Группа: УИР-241.",
     "env": []
   },
   {
@@ -130,7 +130,7 @@
     "crontab": "",
     "once": false,
     "onceDelay": 0.5,
-    "topic": "lab2/shchiglinski/GROUP_CODE/achievement/write",
+    "topic": "lab2/shchiglinski/УИР-241/achievement/write",
     "payload": "",
     "payloadType": "date",
     "x": 130,
@@ -146,7 +146,7 @@
     "type": "function",
     "z": "1c52ee4a91b94859",
     "name": "Передать operation, filename и payload",
-    "func": "msg.operation = \"write\";\nmsg.filename = \"/data/lab2/storage/subflow-demo.jsonl\";\nmsg.payload = JSON.stringify({\n    student: \"Щиглинский Яков\",\n    group: \"GROUP_CODE\",\n    message: \"Запись выполнена через reusable subflow\",\n    savedAt: new Date().toISOString()\n});\nreturn msg;",
+    "func": "msg.operation = \"write\";\nmsg.filename = \"/data/lab2/storage/subflow-demo.jsonl\";\nmsg.payload = JSON.stringify({\n    student: \"Щиглинский Яков\",\n    group: \"УИР-241\",\n    message: \"Запись выполнена через reusable subflow\",\n    savedAt: new Date().toISOString()\n});\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,
@@ -197,7 +197,7 @@
     "type": "tab",
     "label": "Ачивка 16 — Flow B: чтение через subflow",
     "disabled": false,
-    "info": "Второе использование того же subflow: чтение файла по пути из msg.filename.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "info": "Второе использование того же subflow: чтение файла по пути из msg.filename.\nСтудент: Щиглинский Яков. Группа: УИР-241.",
     "env": []
   },
   {
@@ -218,7 +218,7 @@
     "crontab": "",
     "once": false,
     "onceDelay": 0.5,
-    "topic": "lab2/shchiglinski/GROUP_CODE/achievement/read",
+    "topic": "lab2/shchiglinski/УИР-241/achievement/read",
     "payload": "",
     "payloadType": "date",
     "x": 130,

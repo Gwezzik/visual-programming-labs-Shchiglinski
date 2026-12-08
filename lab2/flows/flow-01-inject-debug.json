@@ -4,7 +4,7 @@
     "type": "tab",
     "label": "ЛР2.01 — Inject → Debug",
     "disabled": false,
-    "info": "Фамилия и topic отправляются каждые 5 секунд.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "info": "Фамилия и topic отправляются каждые 5 секунд.\nСтудент: Щиглинский Яков. Группа: УИР-241.",
     "env": []
   },
   {
@@ -25,7 +25,7 @@
     "crontab": "",
     "once": true,
     "onceDelay": 0.5,
-    "topic": "lab2/shchiglinski/GROUP_CODE/basic",
+    "topic": "lab2/shchiglinski/УИР-241/basic",
     "payload": "Щиглинский",
     "payloadType": "str",
     "x": 160,

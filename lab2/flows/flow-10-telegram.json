@@ -4,7 +4,7 @@
     "type": "tab",
     "label": "ЛР2.10 — Telegram bot",
     "disabled": false,
-    "info": "Команды /start и /status, а также echo-ответ.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "info": "Команды /start и /status, а также echo-ответ.\nСтудент: Щиглинский Яков. Группа: УИР-241.",
     "env": []
   },
   {
@@ -44,7 +44,7 @@
     "type": "function",
     "z": "d9e8bf3408de4997",
     "name": "Маршрутизация /start /status и echo",
-    "func": "const incoming = msg.payload || {};\nconst text = String(incoming.content === undefined ? \"\" : incoming.content);\nlet reply;\n\nif (text.startsWith(\"/start\")) {\n    reply = \"Здравствуйте! Это учебный бот ЛР2. Команды: /start и /status. Любое другое сообщение я повторю.\";\n} else if (text.startsWith(\"/status\")) {\n    reply = \"Статус: Node-RED учебный бот активен. Студент: Щиглинский Яков. Группа: GROUP_CODE.\";\n} else {\n    reply = \"Echo: \" + text;\n}\n\nmsg.payload = {\n    chatId: incoming.chatId,\n    type: \"message\",\n    content: reply\n};\nreturn msg;",
+    "func": "const incoming = msg.payload || {};\nconst text = String(incoming.content === undefined ? \"\" : incoming.content);\nlet reply;\n\nif (text.startsWith(\"/start\")) {\n    reply = \"Здравствуйте! Это учебный бот ЛР2. Команды: /start и /status. Любое другое сообщение я повторю.\";\n} else if (text.startsWith(\"/status\")) {\n    reply = \"Статус: Node-RED учебный бот активен. Студент: Щиглинский Яков. Группа: УИР-241.\";\n} else {\n    reply = \"Echo: \" + text;\n}\n\nmsg.payload = {\n    chatId: incoming.chatId,\n    type: \"message\",\n    content: reply\n};\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,

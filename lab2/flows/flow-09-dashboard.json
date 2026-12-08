@@ -4,7 +4,7 @@
     "type": "tab",
     "label": "ЛР2.09 — Dashboard sensor",
     "disabled": false,
-    "info": "Генератор температуры обновляет Gauge и Chart.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "info": "Генератор температуры обновляет Gauge и Chart.\nСтудент: Щиглинский Яков. Группа: УИР-241.",
     "env": []
   },
   {
@@ -45,7 +45,7 @@
     "crontab": "",
     "once": true,
     "onceDelay": 0.5,
-    "topic": "lab2/shchiglinski/GROUP_CODE/dashboard",
+    "topic": "lab2/shchiglinski/УИР-241/dashboard",
     "payload": "",
     "payloadType": "date",
     "x": 130,

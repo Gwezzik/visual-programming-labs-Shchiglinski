@@ -4,7 +4,7 @@
     "type": "tab",
     "label": "ЛР2.03 — Switch",
     "disabled": false,
-    "info": "Разветвление результата Function по среднему значению.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "info": "Разветвление результата Function по среднему значению.\nСтудент: Щиглинский Яков. Группа: УИР-241.",
     "env": []
   },
   {
@@ -25,7 +25,7 @@
     "crontab": "",
     "once": false,
     "onceDelay": 0.5,
-    "topic": "lab2/shchiglinski/GROUP_CODE/switch/input",
+    "topic": "lab2/shchiglinski/УИР-241/switch/input",
     "payload": "9",
     "payloadType": "num",
     "x": 130,
@@ -41,7 +41,7 @@
     "type": "function",
     "z": "b180392683fc45d5",
     "name": "Та же логика расчёта",
-    "func": "const input = Number(msg.payload);\nconst safeInput = Number.isFinite(input) ? input : 0;\nconst values = [safeInput, 7, 9, 10];\nlet total = 0;\nfor (let i = 0; i < values.length; i += 1) {\n    total += values[i];\n}\nconst average = total / values.length;\nlet category;\nif (average >= 8) {\n    category = \"высокий\";\n} else {\n    category = \"обычный\";\n}\nmsg.topic = \"lab2/shchiglinski/GROUP_CODE/function\";\nmsg.payload = {\n    student: \"Щиглинский Яков\",\n    group: \"GROUP_CODE\",\n    input: safeInput,\n    values: values,\n    total: total,\n    average: average,\n    category: category,\n    createdAt: new Date().toISOString()\n};\nreturn msg;",
+    "func": "const input = Number(msg.payload);\nconst safeInput = Number.isFinite(input) ? input : 0;\nconst values = [safeInput, 7, 9, 10];\nlet total = 0;\nfor (let i = 0; i < values.length; i += 1) {\n    total += values[i];\n}\nconst average = total / values.length;\nlet category;\nif (average >= 8) {\n    category = \"высокий\";\n} else {\n    category = \"обычный\";\n}\nmsg.topic = \"lab2/shchiglinski/УИР-241/function\";\nmsg.payload = {\n    student: \"Щиглинский Яков\",\n    group: \"УИР-241\",\n    input: safeInput,\n    values: values,\n    total: total,\n    average: average,\n    category: category,\n    createdAt: new Date().toISOString()\n};\nreturn msg;",
     "outputs": 1,
     "timeout": 0,
     "noerr": 0,

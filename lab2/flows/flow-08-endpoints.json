@@ -4,7 +4,7 @@
     "type": "tab",
     "label": "ЛР2.08 — REST GET endpoints",
     "disabled": false,
-    "info": "Три GET endpoint: text, info и items/:id с ответами 200, 400 и 404.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "info": "Три GET endpoint: text, info и items/:id с ответами 200, 400 и 404.\nСтудент: Щиглинский Яков. Группа: УИР-241.",
     "env": []
   },
   {

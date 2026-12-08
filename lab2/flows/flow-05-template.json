@@ -4,7 +4,7 @@
     "type": "tab",
     "label": "ЛР2.05 — Template (Mustache)",
     "disabled": false,
-    "info": "Формирование JSON из объекта с помощью Mustache.\nСтудент: Щиглинский Яков. Группа: GROUP_CODE.",
+    "info": "Формирование JSON из объекта с помощью Mustache.\nСтудент: Щиглинский Яков. Группа: УИР-241.",
     "env": []
   },
   {
@@ -25,8 +25,8 @@
     "crontab": "",
     "once": false,
     "onceDelay": 0.5,
-    "topic": "lab2/shchiglinski/GROUP_CODE/template",
-    "payload": "{\"student\":\"Щиглинский Яков\",\"group\":\"GROUP_CODE\",\"temperature\":23.7}",
+    "topic": "lab2/shchiglinski/УИР-241/template",
+    "payload": "{\"student\":\"Щиглинский Яков\",\"group\":\"УИР-241\",\"temperature\":23.7}",
     "payloadType": "json",
     "x": 150,
     "y": 150,

@@ -1,7 +1,7 @@
 # Каталог и логика потоков
 
 ## 01 — Inject → Debug
-Inject отправляет фамилию в `msg.payload` и topic `lab2/shchiglinski/GROUP_CODE/basic` раз в 5 секунд. Debug настроен на полный объект сообщения.
+Inject отправляет фамилию в `msg.payload` и topic `lab2/shchiglinski/УИР-241/basic` раз в 5 секунд. Debug настроен на полный объект сообщения.
 
 ## 02 — Function
 Function использует `const`, `let`, массив, цикл `for`, `if/else` и объект. Результат содержит входное значение, массив, сумму, среднее и категорию.

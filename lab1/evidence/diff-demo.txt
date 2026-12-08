@@ -1,0 +1,220 @@
+ДЕМОНСТРАЦИЯ GIT DIFF — ЛАБОРАТОРНАЯ РАБОТА №1
+==============================================================
+
+1) Коммит форматирования BPMN XML:
+21c442e Format BPMN XML for readable diff
+ lab1/diagrams/process.bpmn | 244 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 243 insertions(+), 1 deletion(-)
+
+
+2) Изменение BPMN (добавлен шаг уведомления клиента):
+177fd6b Update BPMN: add minor element
+ lab1/diagrams/process-bpmn.png | Bin 500132 -> 524071 bytes
+ lab1/diagrams/process.bpmn     |  87 +++++++++++++++++++++++------------------
+ 2 files changed, 48 insertions(+), 39 deletions(-)
+
+
+Текстовый diff BPMN XML:
+diff --git a/lab1/diagrams/process.bpmn b/lab1/diagrams/process.bpmn
+index 67b1675..9c98ceb 100644
+--- a/lab1/diagrams/process.bpmn
++++ b/lab1/diagrams/process.bpmn
+@@ -18,6 +18,7 @@
+     <bpmn:exclusiveGateway id="N_restok" name="Ресторан принял заказ?" />
+     <bpmn:task id="N_refund" name="Отменить заказ и вернуть оплату" />
+     <bpmn:endEvent id="N_reject" name="Заказ отклонён" />
++    <bpmn:task id="N_notify" name="Уведомить клиента о принятии заказа" />
+     <bpmn:parallelGateway id="N_split" name="Параллельные действия" />
+     <bpmn:task id="N_cook" name="Приготовить блюда" />
+     <bpmn:task id="N_courier" name="Найти свободного курьера" />
+@@ -42,17 +43,18 @@
+     <bpmn:sequenceFlow id="F_14" sourceRef="N_retryok" targetRef="N_pay" name="Да" />
+     <bpmn:sequenceFlow id="F_15" sourceRef="N_retryok" targetRef="N_cancel2" name="Нет" />
+     <bpmn:sequenceFlow id="F_16" sourceRef="N_restaurant" targetRef="N_restok" />
+-    <bpmn:sequenceFlow id="F_17" sourceRef="N_restok" targetRef="N_split" name="Да" />
+-    <bpmn:sequenceFlow id="F_18" sourceRef="N_restok" targetRef="N_refund" name="Нет" />
+-    <bpmn:sequenceFlow id="F_19" sourceRef="N_refund" targetRef="N_reject" />
+-    <bpmn:sequenceFlow id="F_20" sourceRef="N_split" targetRef="N_cook" />
+-    <bpmn:sequenceFlow id="F_21" sourceRef="N_split" targetRef="N_courier" />
+-    <bpmn:sequenceFlow id="F_22" sourceRef="N_cook" targetRef="N_join" />
+-    <bpmn:sequenceFlow id="F_23" sourceRef="N_courier" targetRef="N_join" />
+-    <bpmn:sequenceFlow id="F_24" sourceRef="N_join" targetRef="N_handover" />
+-    <bpmn:sequenceFlow id="F_25" sourceRef="N_handover" targetRef="N_deliver" />
+-    <bpmn:sequenceFlow id="F_26" sourceRef="N_deliver" targetRef="N_confirm" />
+-    <bpmn:sequenceFlow id="F_27" sourceRef="N_confirm" targetRef="N_end" />
++    <bpmn:sequenceFlow id="F_17" sourceRef="N_restok" targetRef="N_notify" name="Да" />
++    <bpmn:sequenceFlow id="F_18" sourceRef="N_notify" targetRef="N_split" />
++    <bpmn:sequenceFlow id="F_19" sourceRef="N_restok" targetRef="N_refund" name="Нет" />
++    <bpmn:sequenceFlow id="F_20" sourceRef="N_refund" targetRef="N_reject" />
++    <bpmn:sequenceFlow id="F_21" sourceRef="N_split" targetRef="N_cook" />
++    <bpmn:sequenceFlow id="F_22" sourceRef="N_split" targetRef="N_courier" />
++    <bpmn:sequenceFlow id="F_23" sourceRef="N_cook" targetRef="N_join" />
++    <bpmn:sequenceFlow id="F_24" sourceRef="N_courier" targetRef="N_join" />
++    <bpmn:sequenceFlow id="F_25" sourceRef="N_join" targetRef="N_handover" />
++    <bpmn:sequenceFlow id="F_26" sourceRef="N_handover" targetRef="N_deliver" />
++    <bpmn:sequenceFlow id="F_27" sourceRef="N_deliver" targetRef="N_confirm" />
++    <bpmn:sequenceFlow id="F_28" sourceRef="N_confirm" targetRef="N_end" />
+   </bpmn:process>
+   <bpmndi:BPMNDiagram id="Diagram_1">
+     <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Process_FoodDelivery">
+@@ -107,29 +109,32 @@
+       <bpmndi:BPMNShape id="Shape_reject" bpmnElement="N_reject">
+         <dc:Bounds x="2150" y="770" width="100" height="60" />
+       </bpmndi:BPMNShape>
++      <bpmndi:BPMNShape id="Shape_notify" bpmnElement="N_notify">
++        <dc:Bounds x="1990" y="380" width="200" height="90" />
++      </bpmndi:BPMNShape>
+       <bpmndi:BPMNShape id="Shape_split" bpmnElement="N_split">
+-        <dc:Bounds x="1990" y="395" width="60" height="60" />
++        <dc:Bounds x="2250" y="395" width="60" height="60" />
+       </bpmndi:BPMNShape>
+       <bpmndi:BPMNShape id="Shape_cook" bpmnElement="N_cook">
+-        <dc:Bounds x="2140" y="190" width="190" height="90" />
++        <dc:Bounds x="2400" y="190" width="190" height="90" />
+       </bpmndi:BPMNShape>
+       <bpmndi:BPMNShape id="Shape_courier" bpmnElement="N_courier">
+-        <dc:Bounds x="2140" y="630" width="190" height="90" />
++        <dc:Bounds x="2400" y="630" width="190" height="90" />
+       </bpmndi:BPMNShape>
+       <bpmndi:BPMNShape id="Shape_join" bpmnElement="N_join">
+-        <dc:Bounds x="2390" y="395" width="60" height="60" />
++        <dc:Bounds x="2650" y="395" width="60" height="60" />
+       </bpmndi:BPMNShape>
+       <bpmndi:BPMNShape id="Shape_handover" bpmnElement="N_handover">
+-        <dc:Bounds x="2520" y="380" width="190" height="90" />
++        <dc:Bounds x="2780" y="380" width="190" height="90" />
+       </bpmndi:BPMNShape>
+       <bpmndi:BPMNShape id="Shape_deliver" bpmnElement="N_deliver">
+-        <dc:Bounds x="2750" y="380" width="180" height="90" />
++        <dc:Bounds x="3010" y="380" width="180" height="90" />
+       </bpmndi:BPMNShape>
+       <bpmndi:BPMNShape id="Shape_confirm" bpmnElement="N_confirm">
+-        <dc:Bounds x="2970" y="380" width="200" height="90" />
++        <dc:Bounds x="3230" y="380" width="200" height="90" />
+       </bpmndi:BPMNShape>
+       <bpmndi:BPMNShape id="Shape_end" bpmnElement="N_end">
+-        <dc:Bounds x="3220" y="400" width="50" height="50" />
++        <dc:Bounds x="3480" y="400" width="50" height="50" />
+       </bpmndi:BPMNShape>
+       <bpmndi:BPMNEdge id="Edge_01" bpmnElement="F_01">
+         <di:waypoint x="105" y="425" />
+@@ -197,47 +202,51 @@
+       </bpmndi:BPMNEdge>
+       <bpmndi:BPMNEdge id="Edge_17" bpmnElement="F_17">
+         <di:waypoint x="1790" y="425" />
+-        <di:waypoint x="2020" y="425" />
++        <di:waypoint x="2090" y="425" />
+       </bpmndi:BPMNEdge>
+       <bpmndi:BPMNEdge id="Edge_18" bpmnElement="F_18">
+-        <di:waypoint x="1790" y="425" />
+-        <di:waypoint x="1995" y="805" />
++        <di:waypoint x="2090" y="425" />
++        <di:waypoint x="2280" y="425" />
+       </bpmndi:BPMNEdge>
+       <bpmndi:BPMNEdge id="Edge_19" bpmnElement="F_19">
++        <di:waypoint x="1790" y="425" />
+         <di:waypoint x="1995" y="805" />
+-        <di:waypoint x="2200" y="800" />
+       </bpmndi:BPMNEdge>
+       <bpmndi:BPMNEdge id="Edge_20" bpmnElement="F_20">
+-        <di:waypoint x="2020" y="425" />
+-        <di:waypoint x="2235" y="235" />
++        <di:waypoint x="1995" y="805" />
++        <di:waypoint x="2200" y="800" />
+       </bpmndi:BPMNEdge>
+       <bpmndi:BPMNEdge id="Edge_21" bpmnElement="F_21">
+-        <di:waypoint x="2020" y="425" />
+-        <di:waypoint x="2235" y="675" />
++        <di:waypoint x="2280" y="425" />
++        <di:waypoint x="2495" y="235" />
+       </bpmndi:BPMNEdge>
+       <bpmndi:BPMNEdge id="Edge_22" bpmnElement="F_22">
+-        <di:waypoint x="2235" y="235" />
+-        <di:waypoint x="2420" y="425" />
++        <di:waypoint x="2280" y="425" />
++        <di:waypoint x="2495" y="675" />
+       </bpmndi:BPMNEdge>
+       <bpmndi:BPMNEdge id="Edge_23" bpmnElement="F_23">
+-        <di:waypoint x="2235" y="675" />
+-        <di:waypoint x="2420" y="425" />
++        <di:waypoint x="2495" y="235" />
++        <di:waypoint x="2680" y="425" />
+       </bpmndi:BPMNEdge>
+       <bpmndi:BPMNEdge id="Edge_24" bpmnElement="F_24">
+-        <di:waypoint x="2420" y="425" />
+-        <di:waypoint x="2615" y="425" />
++        <di:waypoint x="2495" y="675" />
++        <di:waypoint x="2680" y="425" />
+       </bpmndi:BPMNEdge>
+       <bpmndi:BPMNEdge id="Edge_25" bpmnElement="F_25">
+-        <di:waypoint x="2615" y="425" />
+-        <di:waypoint x="2840" y="425" />
++        <di:waypoint x="2680" y="425" />
++        <di:waypoint x="2875" y="425" />
+       </bpmndi:BPMNEdge>
+       <bpmndi:BPMNEdge id="Edge_26" bpmnElement="F_26">
+-        <di:waypoint x="2840" y="425" />
+-        <di:waypoint x="3070" y="425" />
++        <di:waypo
+
+Бинарный diff PNG:
+diff --git a/lab1/diagrams/process-bpmn.png b/lab1/diagrams/process-bpmn.png
+index 20b172e..18eac4b 100644
+Binary files a/lab1/diagrams/process-bpmn.png and b/lab1/diagrams/process-bpmn.png differ
+
+
+3) Изменения UML Activity и Mermaid:
+52074c7 Update Activity and Mermaid diagrams for diff demo
+ lab1/diagrams/activity-uml.png | Bin 187514 -> 189175 bytes
+ lab1/diagrams/activity.drawio  |   8 ++++----
+ lab1/docs/flowchart.md         |   5 +++--
+ lab1/docs/sequence.md          |   3 +++
+ 4 files changed, 10 insertions(+), 6 deletions(-)
+
+
+Diff Sequence Diagram:
+diff --git a/lab1/docs/sequence.md b/lab1/docs/sequence.md
+index dee6f33..1b53d5b 100644
+--- a/lab1/docs/sequence.md
++++ b/lab1/docs/sequence.md
+@@ -7,6 +7,7 @@ sequenceDiagram
+     participant Order as Сервис заказов
+     participant Payment as Платёжный сервис
+     participant Restaurant as Ресторан
++    participant Notify as Сервис уведомлений
+ 
+     Customer->>App: Выбирает блюда и отправляет заказ
+     App->>Order: Создать черновик заказа
+@@ -18,6 +19,8 @@ sequenceDiagram
+         Payment-->>Order: Подтверждение платежа
+         Order->>Restaurant: Передать подтверждённый заказ
+         Restaurant-->>Order: Подтвердить принятие заказа
++        Order->>Notify: Записать и отправить уведомление о принятии
++        Notify-->>App: Передать подтверждение отправки
+         Order-->>App: Передать статус «Принят»
+         App-->>Customer: Показать подтверждение
+     else Оплата отклонена
+
+
+Diff Flowchart:
+diff --git a/lab1/docs/flowchart.md b/lab1/docs/flowchart.md
+index b741612..5df397e 100644
+--- a/lab1/docs/flowchart.md
++++ b/lab1/docs/flowchart.md
+@@ -16,6 +16,7 @@ flowchart TD
+     J --> K{Оплата онлайн?}
+     K -- Да --> L[Передать сумму в платёжный сервис]
+     K -- Нет --> M[Указать оплату при получении]
+-    L --> Z
+-    M --> Z
++    L --> N[Записать итог расчёта в журнал]
++    M --> N
++    N --> Z
+ ```
+
+
+Команды для повторной демонстрации:
+git log --oneline
+git diff 21c442e 177fd6b -- lab1/diagrams/process.bpmn
+git diff 21c442e 177fd6b -- lab1/diagrams/process-bpmn.png
+git diff 177fd6b 52074c7 -- lab1/docs/sequence.md

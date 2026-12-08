@@ -1,0 +1,117 @@
+{
+  "name": "Lab4 Achievement 5.2 — GET all notes — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "api/notes",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "22c0f8ff-5750-449e-9558-7b7a7af53d59",
+      "name": "Webhook",
+      "notes": "REST endpoint: GET /api/notes. Для production workflow нужно опубликовать.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "operation": "keys",
+        "keyPattern": "notes:shchiglinski:*",
+        "getValues": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        300,
+        0
+      ],
+      "id": "08c920fa-f29d-4cac-a587-98d7dba33e55",
+      "name": "Redis — list notes keys",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const record = $input.first()?.json ?? {};\nconst notes = Object.entries(record)\n  .filter(([key]) => key.startsWith('notes:shchiglinski:'))\n  .map(([key, value]) => {\n    try {\n      return typeof value === 'string' ? JSON.parse(value) : value;\n    } catch {\n      return { id: key.split(':').pop(), rawValue: value };\n    }\n  });\n\nreturn [{ json: { notes, count: notes.length } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        620,
+        0
+      ],
+      "id": "ff95b705-1163-4922-8452-d6adc6248de5",
+      "name": "Build notes collection"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        940,
+        0
+      ],
+      "id": "c62f3caf-bbe5-4924-82a5-acdc1db7c25f",
+      "name": "Respond — 200 notes list"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Redis — list notes keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis — list notes keys": {
+      "main": [
+        [
+          {
+            "node": "Build notes collection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build notes collection": {
+      "main": [
+        [
+          {
+            "node": "Respond — 200 notes list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "db59b670-3f9c-4405-93de-faebdef48925",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "32b0f9da-1409-45c7-967c-6a099f9e9c8d",
+  "tags": [],
+  "description": "REST GET /api/notes. Redis keys use prefix notes:shchiglinski:."
+}

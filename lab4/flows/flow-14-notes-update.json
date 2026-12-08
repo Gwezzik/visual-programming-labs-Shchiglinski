@@ -1,0 +1,293 @@
+{
+  "name": "Lab4 Achievement 5.2 — PUT update note — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "PUT",
+        "path": "api/notes/:id",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e87d1844-6aab-462b-b12f-a4e884b55c18",
+      "name": "Webhook",
+      "notes": "REST endpoint: PUT /api/notes/:id. Для production workflow нужно опубликовать.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const id = String($json.params?.id ?? '');\nreturn [{\n  json: {\n    id,\n    key: `notes:shchiglinski:${id}`,\n    body: $json.body ?? {},\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "f2f50a13-b322-4c57-bc56-1d22744e3f69",
+      "name": "Prepare update"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "note",
+        "key": "={{ $json.key }}",
+        "keyType": "string",
+        "options": {
+          "dotNotation": false
+        }
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "c7dbcf28-7953-45ef-9e30-cdf2aa8754d3",
+      "name": "Redis — get current note",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const input = $('Prepare update').first().json;\nconst raw = $json.note;\n\nif (raw === null || raw === undefined) {\n  return [{ json: { status: 'NOT_FOUND', error: 'Note not found', id: input.id } }];\n}\n\ntry {\n  const current = typeof raw === 'string' ? JSON.parse(raw) : raw;\n  const patch = input.body;\n  const title = patch.title === undefined ? current.title : String(patch.title).trim();\n  if (!title) {\n    return [{ json: { status: 'INVALID', error: 'Title cannot be empty', id: input.id } }];\n  }\n\n  const note = {\n    ...current,\n    title,\n    content: patch.content === undefined ? current.content : String(patch.content),\n    updatedAt: new Date().toISOString(),\n  };\n\n  return [{ json: { status: 'FOUND', key: input.key, note } }];\n} catch {\n  return [{ json: { status: 'INVALID_DATA', error: 'Stored note is not valid JSON', id: input.id } }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ],
+      "id": "c41104c3-c28d-4c9b-9da9-07ee95379f73",
+      "name": "Merge note update"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f5cf9624-c57b-4145-a342-e7ef878e22bd",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "FOUND",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1080,
+        0
+      ],
+      "id": "b7d0e816-f1e6-4e77-a21f-4ccf24410361",
+      "name": "IF — note can be updated"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "={{ $json.key }}",
+        "value": "={{ JSON.stringify($json.note) }}",
+        "keyType": "string",
+        "expire": false
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        -140
+      ],
+      "id": "25b57f04-7649-4983-a234-cb8f8799f83d",
+      "name": "Redis — save updated note",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: true, note: $input.first().json.note } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1640,
+        -140
+      ],
+      "id": "addd5dd4-18f1-465d-930e-91f31256156b",
+      "name": "Build updated response"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1920,
+        -140
+      ],
+      "id": "3507b574-810a-49db-8e4c-64a922b4787b",
+      "name": "Respond — 200 updated"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const item = $input.first().json;\nreturn [{ json: { ok: false, error: item.error ?? 'Note not found', id: item.id ?? null } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        160
+      ],
+      "id": "01299c24-04de-464a-b4e2-ed3ab022f1ba",
+      "name": "Build update error"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 404
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1640,
+        160
+      ],
+      "id": "91b3a45b-cf7c-43b7-95d9-a20fbf79cbd8",
+      "name": "Respond — 404 or invalid"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare update": {
+      "main": [
+        [
+          {
+            "node": "Redis — get current note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis — get current note": {
+      "main": [
+        [
+          {
+            "node": "Merge note update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge note update": {
+      "main": [
+        [
+          {
+            "node": "IF — note can be updated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — note can be updated": {
+      "main": [
+        [
+          {
+            "node": "Redis — save updated note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build update error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis — save updated note": {
+      "main": [
+        [
+          {
+            "node": "Build updated response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build updated response": {
+      "main": [
+        [
+          {
+            "node": "Respond — 200 updated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build update error": {
+      "main": [
+        [
+          {
+            "node": "Respond — 404 or invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4e9e30fe-f040-4b36-b62b-0e31949baa99",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "6c871368-718c-4d49-a7f7-90e6b551c745",
+  "tags": [],
+  "description": "REST PUT /api/notes/:id. Body may contain title and/or content."
+}

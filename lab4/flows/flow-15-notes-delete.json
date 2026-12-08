@@ -1,0 +1,290 @@
+{
+  "name": "Lab4 Achievement 5.2 — DELETE note — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "DELETE",
+        "path": "api/notes/:id",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3c0d7f2b-6ab2-4e4a-9cf5-1ec3fec1e054",
+      "name": "Webhook",
+      "notes": "REST endpoint: DELETE /api/notes/:id. Для production workflow нужно опубликовать.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const id = String($json.params?.id ?? '');\nreturn [{ json: { id, key: `notes:shchiglinski:${id}` } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "4d23c720-884c-4454-a944-78b5099040fd",
+      "name": "Prepare delete"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "note",
+        "key": "={{ $json.key }}",
+        "keyType": "string",
+        "options": {
+          "dotNotation": false
+        }
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "4626d17c-b9cf-4701-b755-980170c80d8c",
+      "name": "Redis — get note before delete",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const input = $('Prepare delete').first().json;\nconst raw = $json.note;\nif (raw === null || raw === undefined) {\n  return [{ json: { status: 'NOT_FOUND', id: input.id, key: input.key } }];\n}\nreturn [{ json: { status: 'FOUND', id: input.id, key: input.key } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ],
+      "id": "82896b46-9fa2-4dd8-b95a-f2f15d540cb4",
+      "name": "Check note exists"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d5d4b736-7574-4b10-86df-70edb9564429",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "FOUND",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1080,
+        0
+      ],
+      "id": "7f534974-e95d-4df3-8107-813dde2973b0",
+      "name": "IF — note exists"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "={{ $json.key }}"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        -140
+      ],
+      "id": "d685753b-9d5f-4881-8699-690340b6462b",
+      "name": "Redis — delete note",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: true, deleted: true, id: $input.first().json.id } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1640,
+        -140
+      ],
+      "id": "c1a457c7-89ab-419c-9609-ce375c86ef0f",
+      "name": "Build delete response"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1920,
+        -140
+      ],
+      "id": "64e7163b-b745-4898-b357-5d3b39dbb286",
+      "name": "Respond — 200 deleted"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: false, deleted: false, error: 'Note not found', id: $input.first().json.id } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        160
+      ],
+      "id": "9c997954-9a18-47e9-bf09-2e9da9138cdf",
+      "name": "Build delete not-found response"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 404
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1640,
+        160
+      ],
+      "id": "4cd5c51f-37bf-4c9c-8494-3d1a0d9247a4",
+      "name": "Respond — 404 not found"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare delete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare delete": {
+      "main": [
+        [
+          {
+            "node": "Redis — get note before delete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis — get note before delete": {
+      "main": [
+        [
+          {
+            "node": "Check note exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check note exists": {
+      "main": [
+        [
+          {
+            "node": "IF — note exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — note exists": {
+      "main": [
+        [
+          {
+            "node": "Redis — delete note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build delete not-found response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis — delete note": {
+      "main": [
+        [
+          {
+            "node": "Build delete response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build delete response": {
+      "main": [
+        [
+          {
+            "node": "Respond — 200 deleted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build delete not-found response": {
+      "main": [
+        [
+          {
+            "node": "Respond — 404 not found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "feff55bd-94c3-44c8-8979-4508c3cc3aeb",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "a8f6867b-3fa2-4ec7-9f3d-d574b3c7ea80",
+  "tags": [],
+  "description": "REST DELETE /api/notes/:id."
+}

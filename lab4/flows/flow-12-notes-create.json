@@ -1,0 +1,236 @@
+{
+  "name": "Lab4 Achievement 5.2 — POST create note — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "api/notes",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a5902a6d-05fb-41ad-ba5f-a7258706fe90",
+      "name": "Webhook",
+      "notes": "REST endpoint: POST /api/notes. Для production workflow нужно опубликовать.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const body = $json.body ?? {};\nconst title = String(body.title ?? '').trim();\nconst content = String(body.content ?? '').trim();\n\nif (!title) {\n  return [{ json: { status: 'INVALID', error: \"Field 'title' is required\" } }];\n}\n\nconst id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;\nconst now = new Date().toISOString();\nconst note = {\n  id, title, content, createdAt: now, updatedAt: now,\n  createdBy: 'Щиглинский Яков', group: 'УИР-241',\n};\n\nreturn [{\n  json: {\n    status: 'VALID',\n    key: `notes:shchiglinski:${id}`,\n    note,\n  },\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        0
+      ],
+      "id": "424089cd-c45e-4114-940c-b2bdeb5b64ee",
+      "name": "Validate and prepare note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d7acb5c2-6d1d-4bba-85c5-5658586e831a",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "VALID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "556ae1ee-19f4-4a17-b631-edb7011ed715",
+      "name": "IF — input is valid"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "={{ $json.key }}",
+        "value": "={{ JSON.stringify($json.note) }}",
+        "keyType": "string",
+        "expire": false
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        840,
+        -140
+      ],
+      "id": "f5901bf4-5c44-4847-bfd5-f4be797c8159",
+      "name": "Redis — save new note",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const note = $input.first().json.note;\nreturn [{ json: { ok: true, note } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        -140
+      ],
+      "id": "39cb4b25-0ce1-4d45-8019-bbf724797b5c",
+      "name": "Build created response"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 201
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1400,
+        -140
+      ],
+      "id": "e1e94358-a00b-4965-ab4f-f926dde6d94b",
+      "name": "Respond — 201 created"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: false, error: $input.first().json.error } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        160
+      ],
+      "id": "8659b6ec-5823-4258-aa2c-2e1b3adf2196",
+      "name": "Build validation error"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1120,
+        160
+      ],
+      "id": "b176b9e4-e62f-46ac-8aa6-8153278aed8f",
+      "name": "Respond — 400 bad request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate and prepare note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and prepare note": {
+      "main": [
+        [
+          {
+            "node": "IF — input is valid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — input is valid": {
+      "main": [
+        [
+          {
+            "node": "Redis — save new note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build validation error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis — save new note": {
+      "main": [
+        [
+          {
+            "node": "Build created response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build created response": {
+      "main": [
+        [
+          {
+            "node": "Respond — 201 created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build validation error": {
+      "main": [
+        [
+          {
+            "node": "Respond — 400 bad request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "debb56de-3912-4367-be0c-67b7baf69e1b",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "5445c78c-47ae-4e2e-9294-26dd34018036",
+  "tags": [],
+  "description": "REST POST /api/notes. JSON body: {title, content}. Redis stores one JSON note per key."
+}

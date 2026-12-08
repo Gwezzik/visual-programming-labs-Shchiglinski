@@ -1,0 +1,213 @@
+{
+  "name": "Lab4 Achievement 5.2 — GET one note — Shchiglinski / УИР-241",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "api/notes/:id",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ffefad42-d315-4cb0-96bf-9f00b42c66be",
+      "name": "Webhook",
+      "notes": "REST endpoint: GET /api/notes/:id. Для production workflow нужно опубликовать.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const id = String($json.params?.id ?? '');\nreturn [{ json: { id, key: `notes:shchiglinski:${id}` } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "id": "3d95ca7e-a5d2-48e4-a9cb-1bfe094f22c3",
+      "name": "Prepare note key"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "note",
+        "key": "={{ $json.key }}",
+        "keyType": "string",
+        "options": {
+          "dotNotation": false
+        }
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "id": "0a4f494e-b6fe-44b1-96cf-66cbcb2bf62d",
+      "name": "Redis — get note",
+      "notes": "После импорта выбери созданные Redis credentials (host redis, port 6379).",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const raw = $json.note;\nconst id = $('Webhook').first().json.params?.id ?? null;\n\nif (raw === null || raw === undefined) {\n  return [{ json: { status: 'NOT_FOUND', error: 'Note not found', id } }];\n}\n\ntry {\n  const note = typeof raw === 'string' ? JSON.parse(raw) : raw;\n  return [{ json: { status: 'FOUND', note } }];\n} catch {\n  return [{ json: { status: 'INVALID_DATA', error: 'Stored note is not valid JSON', id } }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        800,
+        0
+      ],
+      "id": "7bd2e5ef-a6ec-4874-b660-557417dcb9dd",
+      "name": "Parse requested note"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "aee2652f-13e1-465d-8691-aa47ab909b43",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "FOUND",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1080,
+        0
+      ],
+      "id": "04bb5bdf-6536-4082-9c85-6ade5a891e31",
+      "name": "IF — note found"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1360,
+        -120
+      ],
+      "id": "91fe4137-f02d-4439-85b3-d40dfd7c7dee",
+      "name": "Respond — 200 note"
+    },
+    {
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {
+          "responseCode": 404
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1360,
+        120
+      ],
+      "id": "ea1a67e9-2f4e-4825-bd05-97810f67cc5f",
+      "name": "Respond — 404 note not found"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Prepare note key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare note key": {
+      "main": [
+        [
+          {
+            "node": "Redis — get note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis — get note": {
+      "main": [
+        [
+          {
+            "node": "Parse requested note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse requested note": {
+      "main": [
+        [
+          {
+            "node": "IF — note found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF — note found": {
+      "main": [
+        [
+          {
+            "node": "Respond — 200 note",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond — 404 note not found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b19bac21-904b-48c0-af2f-69ae74cde1c2",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "id": "db585627-d657-4f62-b7bc-2d9136559d65",
+  "tags": [],
+  "description": "REST GET /api/notes/:id."
+}
